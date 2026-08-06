@@ -451,6 +451,15 @@
       state.tvfov=deg(2*Math.atan(Math.tan(rad(state.tfov)/2)/AR_MAP[q.get("ar")]));
     if(q.has("vfov")){ const v=parseFloat(q.get("vfov")); if(v>=10&&v<=120) state.tvfov=v; }
     if(q.has("name")) state.name=q.get("name").slice(0,40);
+    if(q.has("cam") && Array.isArray(window.CAMERA_LIST)){
+      const key=q.get("cam");
+      const i=parseInt(key,10);
+      let c=(!isNaN(i) && window.CAMERA_LIST[i-1]) ? window.CAMERA_LIST[i-1]
+            : window.CAMERA_LIST.find(x=>x && x.name && x.name.indexOf(key)>=0);
+      if(c && c.name && c.fov>0 && c.vfov>0){
+        state.name=c.name; state.tfov=c.fov; state.tvfov=c.vfov;
+      }
+    }
   }catch(e){}
 
   function targetVFov(){ return state.tvfov; }
@@ -1146,10 +1155,19 @@
 
   $("btnCopyUrl").addEventListener("click", async ()=>{
     const q=new URLSearchParams();
-    q.set("fov", state.tfov.toFixed(0));
-    q.set("vfov", state.tvfov.toFixed(0));
-    q.set("pfov", state.pfov.toFixed(0));
-    if(state.name) q.set("name", state.name);
+    let matched=-1;
+    if(Array.isArray(window.CAMERA_LIST)){
+      matched=window.CAMERA_LIST.findIndex(c=>c && c.name===state.name &&
+        Math.abs(c.fov-state.tfov)<0.5 && Math.abs(c.vfov-state.tvfov)<0.5);
+    }
+    if(matched>=0){
+      q.set("cam", String(matched+1));
+    }else{
+      q.set("fov", state.tfov.toFixed(0));
+      q.set("vfov", state.tvfov.toFixed(0));
+      if(state.name) q.set("name", state.name);
+    }
+    if(Math.abs(state.pfov-68)>0.5) q.set("pfov", state.pfov.toFixed(0));
     const url=location.origin+location.pathname+"?"+q.toString();
     try{ await navigator.clipboard.writeText(url); toast("URLをコピーしました"); }
     catch(e){ prompt("このURLをコピーしてください", url); }
