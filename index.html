@@ -27,8 +27,9 @@
   button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;cursor:pointer}
   button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
+  /* ---------- 開始画面 ---------- */
   #startScreen{position:fixed;inset:0;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:22px;padding:28px;text-align:center;z-index:50;
+    align-items:center;justify-content:center;gap:26px;padding:28px;text-align:center;z-index:50;
     background:
       radial-gradient(120% 90% at 50% -10%, rgba(255,199,44,.07), transparent 55%),
       var(--bg)}
@@ -45,11 +46,13 @@
   .startNote{color:var(--sub);font-size:12.5px}
   #startError{display:none;color:var(--alert);font-size:13.5px;max-width:26em}
 
+  /* ---------- ライブビュー ---------- */
   #stage{position:fixed;inset:0;overflow:hidden;display:none;
     background:repeating-linear-gradient(45deg,#0A0C0E 0 12px,#14171B 12px 24px)}
   #vwrap{position:absolute;transform-origin:center center}
   #video{width:100%;height:100%;display:block;object-fit:fill;background:#000}
 
+  /* 視野枠(マスク+コーナーブラケット) */
   #frame{position:absolute;pointer-events:none;
     box-shadow:0 0 0 9999px rgba(0,0,0,.58)}
   #frame .corner{position:absolute;width:26px;height:26px;border:3px solid var(--accent)}
@@ -67,6 +70,7 @@
   #grid .gv{width:1px;top:0;bottom:0}
   #grid .gh{height:1px;left:0;right:0}
 
+  /* 上部ステータス */
   #topBar{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:0;right:0;
     display:flex;justify-content:center;gap:8px;z-index:20;pointer-events:none}
   #readout{background:var(--panel-soft);backdrop-filter:blur(8px);
@@ -79,20 +83,22 @@
     background:rgba(48,38,6,.92);border:1px solid var(--accent);color:#FFE9AF;
     border-radius:10px;padding:8px 14px;font-size:13px;text-align:center}
 
+  /* 下部コントロール */
   #dock{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 10px);
     display:flex;flex-wrap:wrap-reverse;justify-content:center;align-items:center;
     gap:6px;z-index:20;padding:0 8px;max-width:560px;margin:0 auto}
   .dockBtn{background:var(--panel);border:1px solid var(--line);border-radius:14px;
-    min-width:50px;flex:none;padding:9px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;
+    min-width:46px;flex:none;padding:9px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;
     font-size:10.5px;color:var(--ink);white-space:nowrap}
   .dockBtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;
     stroke-linecap:round;stroke-linejoin:round}
   .dockBtn.on{border-color:var(--accent);color:var(--accent)}
   #btnShot{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);
-    min-width:72px;font-weight:700}
+    min-width:60px;font-weight:700}
   #btnShot svg{stroke:var(--accent-ink)}
   .dockBtn:active{transform:scale(.95)}
 
+  /* 設定シート */
   #sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;
     background:var(--panel);backdrop-filter:blur(14px);
     border-top:1px solid var(--line);border-radius:18px 18px 0 0;
@@ -131,6 +137,7 @@
     text-align:center;font-size:14px}
   .btnGhost.ok{border-color:var(--accent);color:var(--accent)}
 
+  /* 角度計測モード */
   #crosshair{position:fixed;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;
     z-index:25;display:none;pointer-events:none}
   #crosshair::before,#crosshair::after{content:"";position:absolute;background:var(--accent)}
@@ -148,7 +155,18 @@
   .mBtns .btnGhost{padding:11px}
   #btnMPrimary{background:var(--accent);color:var(--accent-ink);border:none;font-weight:700;
     flex:1;border-radius:12px;padding:12px;font-size:14px}
+  .btnSolid{background:var(--accent);color:var(--accent-ink);border:none;font-weight:700;
+    flex:1;border-radius:12px;padding:12px;font-size:14px}
+  .btnSolid:disabled{opacity:.4}
+  #sweepCanvas{position:fixed;inset:0;z-index:22;display:none;pointer-events:none}
+  #sweepPanel{position:fixed;left:12px;right:12px;
+    bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:30;display:none;
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  #swTitle{font-weight:700;margin-bottom:2px}
+  #swSub{font-size:13px;color:var(--sub)}
+  #swLive{font-family:var(--mono);font-size:13px;color:var(--accent);margin-top:4px;min-height:1.4em}
 
+  /* 写真判定モード */
   #photoMode{position:fixed;inset:0;z-index:55;display:none;flex-direction:column;background:var(--bg)}
   #photoMode.open{display:flex}
   .pHead{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;
@@ -168,7 +186,6 @@
   .pRow label{font-size:12.5px;color:var(--sub);white-space:nowrap}
   .pNum{width:84px;background:rgba(255,255,255,.06);border:1px solid var(--line);
     border-radius:8px;color:var(--ink);padding:6px 8px;font-family:var(--mono);font-size:14px}
-  .pNum:disabled{opacity:.4}
   .pBtn{border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:14px}
   .pBtn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
 
@@ -181,6 +198,7 @@
 </head>
 <body>
 
+<!-- ============ 開始画面 ============ -->
 <section id="startScreen">
   <svg class="fovGlyph" viewBox="0 0 180 110" aria-hidden="true">
     <g stroke="#FFC72C" stroke-width="2" fill="none">
@@ -196,15 +214,16 @@
   </svg>
   <div>
     <h1 class="startTitle">画角シミュレータ</h1>
-    <p class="startLead">設置予定カメラの「映る範囲」を、お手元のスマートフォンでその場で確認できます。</p>
+    <p class="startLead">設置予定カメラの「映る範囲」を、お手元のスマートフォンのカメラでその場で確認できます。</p>
   </div>
   <div class="configChip" id="startConfig"></div>
   <button class="btnPrimary" id="btnStart">カメラを起動する</button>
   <button class="pBtn" id="btnPhotoStart" style="width:min(280px,86%)">写真で判定する(カメラ許可・センサー不要)</button>
-  <p class="startNote">カメラ起動時にはアクセス許可を求められます。</p>
+  <p class="startNote">起動時にカメラへのアクセス許可を求められます。<br>本体を<strong>横向き</strong>にしてのご利用を推奨します。</p>
   <p id="startError"></p>
 </section>
 
+<!-- ============ ライブビュー ============ -->
 <div id="stage">
   <div id="vwrap">
     <video id="video" autoplay playsinline muted></video>
@@ -236,6 +255,18 @@
   </div>
 </section>
 
+<canvas id="sweepCanvas"></canvas>
+<section id="sweepPanel" aria-label="スイープ判定">
+  <div id="swTitle">スイープ判定</div>
+  <div id="swSub"></div>
+  <div id="swLive"></div>
+  <div class="mBtns">
+    <button class="btnSolid" id="swCenter">中心を設定</button>
+    <button class="btnGhost" id="swShot" disabled>記録</button>
+    <button class="btnGhost" id="swEnd">終了</button>
+  </div>
+</section>
+
 <section id="photoMode" aria-label="写真判定">
   <div class="pHead">
     <b>写真で画角判定</b>
@@ -247,7 +278,7 @@
   <div id="pCanvasWrap">
     <canvas id="pCanvas"></canvas>
     <div id="pEmpty">
-      <p><b>撮り方</b><br>幅のわかる基準物(例:A4用紙=幅297mm)を、メジャーで測った距離(例:1m)の位置にカメラへ正対させて置き、設置予定位置からズームなし(1×)で撮影してください。</p>
+      <p><b>撮り方</b><br>幅のわかる基準物(例:A4用紙=幅297mm)を、メジャーで測った距離(例:1m)の位置に置き、設置予定位置からズームなし(1×)で撮影してください。</p>
       <p>どの機種・どのカメラで撮った写真でも判定できます。</p>
       <button class="pBtn main" id="pPick2">写真を選ぶ / 撮影する</button>
     </div>
@@ -260,7 +291,7 @@
       <button class="pBtn main" id="pCalOk">校正を確定</button>
     </div>
     <div class="pRow" id="pRangeRow" style="display:none">
-      <label>設置カメラ 水平</label>
+      <label>設置カメラ 水平画角</label>
       <input type="number" class="pNum" id="pTfov" min="20" max="140" step="1"><label>°</label>
       <label>垂直</label>
       <input type="number" class="pNum" id="pVfov" min="10" max="120" step="1"><label>°</label>
@@ -291,13 +322,17 @@
     <svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M4 19L18 6"/><path d="M10.5 19a6.5 6.5 0 0 0-2-4.7"/></svg>
     <span>計測</span>
   </button>
+  <button class="dockBtn" id="btnSweep" title="スイープ判定">
+    <svg viewBox="0 0 24 24"><path d="M3 12h18"/><path d="M7 8l-4 4 4 4"/><path d="M17 8l4 4-4 4"/><circle cx="12" cy="12" r="2.2"/></svg>
+    <span>スイープ</span>
+  </button>
   <button class="dockBtn" id="btnLens" title="カメラ切替">
     <svg viewBox="0 0 24 24"><path d="M4 9h3l2-2h6l2 2h3v10H4z"/><circle cx="12" cy="13.5" r="3.2"/><path d="M17 4l2 2-2 2"/></svg>
     <span>レンズ</span>
   </button>
   <button class="dockBtn" id="btnCrop" title="カメラ視点表示">
     <svg viewBox="0 0 24 24"><path d="M7 3v14h14"/><path d="M3 7h14v14"/></svg>
-    <span>カメラ視点</span>
+    <span>視点</span>
   </button>
   <button class="dockBtn" id="btnGrid" title="グリッド">
     <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9.3 4v16M14.6 4v16M4 9.3h16M4 14.6h16"/></svg>
@@ -379,16 +414,18 @@
 (function(){
   "use strict";
 
+  /* ---------- 状態 ---------- */
   const AR_MAP = {"16:9":16/9, "4:3":4/3, "3:2":3/2, "1:1":1, "9:16":9/16};
   const state = {
     name: "",
-    tfov: 92,
-    tvfov: 60,
-    pfov: 68,
+    tfov: 92,          // 設置カメラ 水平画角(°)
+    tvfov: 60,         // 設置カメラ 垂直画角(°)
+    pfov: 68,          // スマホ側 長辺方向画角(°)
     grid: false,
     crop: false
   };
 
+  /* ---------- 要素 ---------- */
   const $ = id => document.getElementById(id);
   const startScreen=$("startScreen"), startConfig=$("startConfig"), startError=$("startError");
   const stage=$("stage"), vwrap=$("vwrap"), video=$("video");
@@ -401,9 +438,11 @@
 
   let devices=[], deviceIndex=-1, currentStream=null;
 
+  /* ---------- 数学 ---------- */
   const rad = d => d*Math.PI/180;
   const deg = r => r*180/Math.PI;
 
+  // URLパラメータ読込 (?fov=50&vfov=27&pfov=68&name=...)
   try{
     const q = new URLSearchParams(location.search);
     if(q.has("fov")){ const v=parseFloat(q.get("fov")); if(v>=20&&v<=140) state.tfov=v; }
@@ -419,29 +458,33 @@
     return deg(2*Math.atan(Math.hypot(Math.tan(rad(state.tfov)/2),Math.tan(rad(state.tvfov)/2))));
   }
 
+  // 映像フレームに対する枠の割合 {fx, fy, over}
   function fractions(){
     const vw=video.videoWidth, vh=video.videoHeight;
     if(!vw||!vh) return null;
     const tanPLong = Math.tan(rad(state.pfov)/2);
     const long=Math.max(vw,vh), short=Math.min(vw,vh);
     const tanPShort = tanPLong*(short/long);
-    const tanPX = (vw>=vh)? tanPLong : tanPShort;
-    const tanPY = (vw>=vh)? tanPShort : tanPLong;
+    const tanPX = (vw>=vh)? tanPLong : tanPShort;  // 映像の幅方向
+    const tanPY = (vw>=vh)? tanPShort : tanPLong;  // 映像の高さ方向
     const tanTH = Math.tan(rad(state.tfov)/2);
     const tanTV = Math.tan(rad(state.tvfov)/2);
     const rx = tanTH/tanPX, ry = tanTV/tanPY;
     return { rx, ry, over: (rx>1.001||ry>1.001) };
   }
 
+  /* ---------- レイアウト ---------- */
   function layout(){
+    if(S.active){ sweepLayout(); return; }
     const f = fractions();
     if(!f) return;
     const vw=video.videoWidth, vh=video.videoHeight;
     const sw=stage.clientWidth, sh=stage.clientHeight;
+    // 設置カメラの方が広角な場合は映像を縮小し、枠全体が画面に入るようにする
     const needW = vw*Math.max(f.rx,1), needH = vh*Math.max(f.ry,1);
     let s = Math.min(sw/needW, sh/needH);
     if(state.crop){
-      s = Math.min(sw/(vw*f.rx), sh/(vh*f.ry));
+      s = Math.min(sw/(vw*f.rx), sh/(vh*f.ry));   // 枠が画面いっぱいになる倍率
     }
     const dispW=vw*s, dispH=vh*s;
     vwrap.style.width=dispW+"px";  vwrap.style.height=dispH+"px";
@@ -451,6 +494,7 @@
     frame.style.width=fw+"px";  frame.style.height=fh+"px";
     frame.style.left=((sw-fw)/2)+"px"; frame.style.top=((sh-fh)/2)+"px";
 
+    // 読み出し
     const vf = targetVFov();
     readout.innerHTML =
       "<b>"+state.tfov.toFixed(0)+"°×"+vf.toFixed(0)+"°</b> 対角"+diagFov().toFixed(0)+
@@ -458,11 +502,14 @@
     frameTab.textContent = (state.name? state.name+" " : "") +
       "視野 "+state.tfov.toFixed(0)+"°×"+vf.toFixed(0)+"°";
 
+    // 警告
     if(f.over){
       warnBand.style.display="block";
+      const isPortrait = stage.clientHeight > stage.clientWidth;
       warnBand.textContent =
-        "設置カメラはスマホより広角です。枠内の縞模様部分は画面外ですが、実際のカメラには映ります。"+
-        "「レンズ」で超広角(0.5×)に切り替えると全体を映像で確認できます。";
+        (isPortrait
+          ? "枠がスマホの映像より広いため、縞模様部分は映像で確認できません。スマホを横向きにするか、「スイープ」で振りながら確認してください。"
+          : "設置カメラはスマホより広角です。「レンズ」で超広角(0.5×)に切り替えるか、「スイープ」で確認してください。");
     }else{
       warnBand.style.display="none";
     }
@@ -472,6 +519,7 @@
   window.addEventListener("orientationchange", ()=>setTimeout(layout,300));
   video.addEventListener("loadedmetadata", layout);
 
+  /* ---------- カメラ ---------- */
   async function openCamera(constraintsVideo){
     if(currentStream) currentStream.getTracks().forEach(t=>t.stop());
     const stream = await navigator.mediaDevices.getUserMedia({
@@ -527,6 +575,7 @@
     }catch(e){ toast("切替に失敗しました"); }
   }
 
+  /* ---------- 撮影 ---------- */
   async function capture(){
     const f = fractions(); if(!f) return;
     const vw=video.videoWidth, vh=video.videoHeight;
@@ -534,10 +583,12 @@
     const cv=document.createElement("canvas"); cv.width=rw; cv.height=rh;
     const cx=cv.getContext("2d");
     cx.fillStyle="#15181B"; cx.fillRect(0,0,rw,rh);
+    // 枠と映像を中央合わせで合成(枠が映像より大きい軸は余白になる)
     const ox=(rw-vw)/2, oy=(rh-vh)/2;
     const sx=Math.max(0,-ox), sy=Math.max(0,-oy);
     const dw=Math.min(vw,rw), dh=Math.min(vh,rh);
     cx.drawImage(video, sx, sy, dw, dh, Math.max(0,ox), Math.max(0,oy), dw, dh);
+    // 焼き込みラベル
     const pad=Math.round(rh*0.03), fs=Math.max(14,Math.round(rh*0.035));
     const label=(state.name? state.name+"  ":"")+"HFOV "+state.tfov.toFixed(0)+
                 "° VFOV "+state.tvfov.toFixed(0)+"°  "+new Date().toLocaleString("ja-JP");
@@ -563,7 +614,7 @@
     },"image/png");
   }
 
-  /* ---------- 角度計測(ジャイロ) ---------- */
+  /* ---------- 角度計測(ジャイロ/方位センサー) ---------- */
   const M = { active:false, phase:null, marks:{}, yaw:0, lastA:null, pitch:0, gotEvent:false };
   const crosshair=$("crosshair"), measurePanel=$("measurePanel");
   const mTitle=$("mTitle"), mSub=$("mSub"), mLive=$("mLive"), mResult=$("mResult");
@@ -663,6 +714,147 @@
   $("btnMCancel").addEventListener("click", endMeasure);
   $("btnMeasure").addEventListener("click", startMeasure);
 
+  /* ---------- スイープ判定(赤=設置カメラに映らない範囲) ---------- */
+  const S={active:false, centered:false, yaw0:0, pitch0:0};
+  const sweepCanvas=$("sweepCanvas"), sweepPanel=$("sweepPanel");
+  const swSub=$("swSub"), swLive=$("swLive");
+  const swCenter=$("swCenter"), swShot=$("swShot");
+
+  function sweepLayout(){
+    const vw=video.videoWidth, vh=video.videoHeight;
+    if(!vw||!vh) return;
+    const sw=stage.clientWidth, sh=stage.clientHeight;
+    const s=Math.min(sw/vw, sh/vh);
+    const dw=vw*s, dh=vh*s;
+    vwrap.style.width=dw+"px"; vwrap.style.height=dh+"px";
+    vwrap.style.left=((sw-dw)/2)+"px"; vwrap.style.top=((sh-dh)/2)+"px";
+    frame.style.display="none"; warnBand.style.display="none";
+    readout.innerHTML="<b>"+(state.name? escapeHtml(state.name)+" ":"")+
+      state.tfov.toFixed(0)+"°×"+state.tvfov.toFixed(0)+"°</b> スイープ判定";
+  }
+  function phoneTans(vw,vh){
+    const tanLong=Math.tan(rad(state.pfov)/2);
+    return {
+      tanH:(vw>=vh)? tanLong : tanLong*(vw/vh),
+      tanV:(vw>=vh)? tanLong*(vh/vw) : tanLong
+    };
+  }
+  function sweepBounds(){
+    const offY=M.yaw-S.yaw0, offP=(90-M.pitch)-S.pitch0;
+    return {
+      offY, offP,
+      aL:offY-state.tfov/2, aR:offY+state.tfov/2,
+      bT:-offP+state.tvfov/2, bB:-offP-state.tvfov/2
+    };
+  }
+  function drawSweepOverlay(cx, vx, vy, vw, vh, tans, k){
+    const b=sweepBounds();
+    const xa=a=>{
+      const t=Math.abs(a)>=85? Math.sign(a)*99 : Math.tan(rad(a))/tans.tanH;
+      return vx+vw/2+(vw/2)*Math.max(-3,Math.min(3,t));
+    };
+    const yb=v=>{
+      const t=Math.abs(v)>=85? Math.sign(v)*99 : Math.tan(rad(v))/tans.tanV;
+      return vy+vh/2-(vh/2)*Math.max(-3,Math.min(3,t));
+    };
+    const xL=xa(b.aL), xR=xa(b.aR), yT=yb(b.bT), yB=yb(b.bB);
+    cx.save();
+    cx.beginPath(); cx.rect(vx,vy,vw,vh); cx.clip();
+    cx.fillStyle="rgba(255,55,35,.45)";
+    cx.fillRect(vx,vy,Math.max(0,xL-vx),vh);
+    cx.fillRect(xR,vy,Math.max(0,vx+vw-xR),vh);
+    const ix=Math.max(vx,xL), iw=Math.max(0,Math.min(vx+vw,xR)-ix);
+    cx.fillRect(ix,vy,iw,Math.max(0,yT-vy));
+    cx.fillRect(ix,yB,iw,Math.max(0,vy+vh-yB));
+    cx.strokeStyle="#FFC72C"; cx.lineWidth=3*k; cx.setLineDash([10*k,7*k]);
+    const line=(x1,y1,x2,y2)=>{cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.stroke();};
+    if(xL>vx&&xL<vx+vw) line(xL,vy,xL,vy+vh);
+    if(xR>vx&&xR<vx+vw) line(xR,vy,xR,vy+vh);
+    if(yT>vy&&yT<vy+vh) line(vx,yT,vx+vw,yT);
+    if(yB>vy&&yB<vy+vh) line(vx,yB,vx+vw,yB);
+    cx.restore();
+    return b;
+  }
+  function sweepDraw(){
+    const vw0=video.videoWidth, vh0=video.videoHeight;
+    if(!vw0||!vh0) return;
+    const dpr=window.devicePixelRatio||1;
+    const W=Math.round(stage.clientWidth*dpr), H=Math.round(stage.clientHeight*dpr);
+    if(sweepCanvas.width!==W||sweepCanvas.height!==H){ sweepCanvas.width=W; sweepCanvas.height=H; }
+    const cx=sweepCanvas.getContext("2d");
+    cx.clearRect(0,0,W,H);
+    if(!S.centered) return;
+    const r=vwrap.getBoundingClientRect();
+    const tans=phoneTans(vw0,vh0);
+    const b=drawSweepOverlay(cx, r.left*dpr, r.top*dpr, r.width*dpr, r.height*dpr, tans, dpr);
+    swLive.textContent="中心からのズレ 水平 "+b.offY.toFixed(0)+"° / 垂直 "+b.offP.toFixed(0)+"°";
+  }
+  function sweepLoop(){
+    if(!S.active) return;
+    sweepDraw();
+    requestAnimationFrame(sweepLoop);
+  }
+  async function startSweep(){
+    if(!(await ensureSensor())){ toast("このブラウザでは方位センサーを利用できません"); return; }
+    S.active=true; S.centered=false;
+    dock.style.display="none"; sheet.classList.remove("open");
+    sweepPanel.style.display="block"; sweepCanvas.style.display="block";
+    swShot.disabled=true; swCenter.textContent="中心を設定";
+    swSub.textContent="設置予定位置に立ち、映したい範囲の中心にスマホを向けて「中心を設定」を押してください。";
+    swLive.textContent="";
+    sweepLayout();
+    requestAnimationFrame(sweepLoop);
+  }
+  function endSweep(){
+    S.active=false;
+    sweepPanel.style.display="none"; sweepCanvas.style.display="none";
+    frame.style.display="";
+    dock.style.display="flex";
+    layout();
+  }
+  swCenter.addEventListener("click",()=>{
+    S.yaw0=M.yaw; S.pitch0=90-M.pitch; S.centered=true;
+    swCenter.textContent="中心を取り直す";
+    swShot.disabled=false;
+    swSub.textContent="スマホを左右上下に振って確認してください。赤い範囲は設置カメラに映りません。";
+  });
+  swShot.addEventListener("click",()=>{
+    const vw0=video.videoWidth, vh0=video.videoHeight;
+    if(!vw0||!S.centered) return;
+    const cv=document.createElement("canvas"); cv.width=vw0; cv.height=vh0;
+    const c=cv.getContext("2d");
+    c.drawImage(video,0,0,vw0,vh0);
+    const tans=phoneTans(vw0,vh0);
+    const k=Math.max(1,Math.round(vh0/720));
+    const b=drawSweepOverlay(c,0,0,vw0,vh0,tans,k);
+    const pad=Math.round(vh0*0.03), fs=Math.max(14,Math.round(vh0*0.032));
+    const label=(state.name? state.name+"  ":"")+state.tfov.toFixed(0)+"°×"+state.tvfov.toFixed(0)+
+      "°  中心ズレ 水平"+b.offY.toFixed(0)+"°/垂直"+b.offP.toFixed(0)+"°  赤=映らない範囲  "+
+      new Date().toLocaleString("ja-JP");
+    c.setLineDash([]);
+    c.font="600 "+fs+"px 'Roboto Mono',monospace";
+    const tw=c.measureText(label).width;
+    c.fillStyle="rgba(0,0,0,.55)";
+    c.fillRect(pad-6, vh0-pad-fs-8, tw+12, fs+12);
+    c.fillStyle="#FFC72C";
+    c.fillText(label, pad, vh0-pad);
+    cv.toBlob(async blob=>{
+      if(!blob){ toast("画像の生成に失敗しました"); return; }
+      const file=new File([blob],"sweep_"+Date.now()+".png",{type:"image/png"});
+      if(navigator.canShare && navigator.canShare({files:[file]})){
+        try{ await navigator.share({files:[file],title:"スイープ判定"}); return; }
+        catch(e){ if(e && e.name==="AbortError") return; }
+      }
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(blob); a.download=file.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+      toast("画像を保存しました");
+    },"image/png");
+  });
+  $("swEnd").addEventListener("click",endSweep);
+  $("btnSweep").addEventListener("click",startSweep);
+
   /* ---------- 写真判定モード(基準物で校正/メタデータ不使用) ---------- */
   const P={img:null,W:0,H:0,fpx:0,phase:"cal",c1:0,c2:0,m1:0,m2:0,t:0,b:0,drag:null};
   const photoMode=$("photoMode"), pCanvas=$("pCanvas"), pEmpty=$("pEmpty");
@@ -676,9 +868,9 @@
     const img=new Image();
     img.onload=()=>{
       P.img=img; P.W=img.naturalWidth; P.H=img.naturalHeight;
-      P.c1=P.W*0.38; P.c2=P.W*0.62;
-      P.m1=P.W*0.20; P.m2=P.W*0.80;
-      P.t=P.H*0.25;  P.b=P.H*0.75;
+      P.c1=P.W*0.38; P.c2=P.W*0.62;   // 校正マーカー初期位置
+      P.m1=P.W*0.20; P.m2=P.W*0.80;   // 範囲マーカー初期位置
+      P.t=P.H*0.25;  P.b=P.H*0.75;    // 上下マーカー初期位置
       P.fpx=0;
       pEmpty.style.display="none";
       pSetPhase("cal");
@@ -704,16 +896,17 @@
     const k=Math.min(c.width/P.W, c.height/P.H);
     return {k, ox:(c.width-P.W*k)/2, oy:(c.height-P.H*k)/2};
   }
+  // 基準物の見かけ角thetaからピクセル焦点距離fpxを数値的に解く(画面中央からのずれも考慮)
   function pFpxSolve(x1,x2,theta){
     const cx=P.W/2;
     const span=fp=>Math.atan((Math.max(x1,x2)-cx)/fp)-Math.atan((Math.min(x1,x2)-cx)/fp);
     let lo=P.W*0.05, hi=P.W*200;
-    if(span(lo)<theta) return 0;
+    if(span(lo)<theta) return 0;   // 基準物の角度が大きすぎる(値の誤り)
     for(let i=0;i<70;i++){ const mid=(lo+hi)/2; if(span(mid)>theta) lo=mid; else hi=mid; }
     return (lo+hi)/2;
   }
-  function pAngle(x){ return Math.atan((x-P.W/2)/P.fpx); }
-  function pAngleY(y){ return Math.atan((P.H/2-y)/P.fpx); }
+  function pAngle(x){ return Math.atan((x-P.W/2)/P.fpx); }        // 水平(右+)
+  function pAngleY(y){ return Math.atan((P.H/2-y)/P.fpx); }       // 垂直(上+)
   function pDraw(){
     if(!P.img) return;
     const g=pGeom(), cx=pCanvas.getContext("2d"), dpr=window.devicePixelRatio||1;
@@ -909,7 +1102,6 @@
     toast(state.crop?"カメラ視点表示":"全体表示");
     layout();
   });
-
   $("camFold").addEventListener("click", e=>e.currentTarget.classList.toggle("open"));
   $("lensFold").addEventListener("click", e=>e.currentTarget.classList.toggle("open"));
 
@@ -941,17 +1133,16 @@
 
   inName.addEventListener("input", ()=>{ state.name=inName.value; layout(); syncStartChip(); });
   inFov.addEventListener("input", ()=>{ state.tfov=parseFloat(inFov.value);
-    outFov.textContent=state.tfov.toFixed(0)+"°"; syncSheet(); layout(); syncStartChip();
-    if(photoMode.classList.contains("open")) pDraw(); });
-  inVfov.addEventListener("input", ()=>{ state.tvfov=parseFloat(inVfov.value);
-    syncSheet(); layout(); syncStartChip();
-    if(photoMode.classList.contains("open")) pDraw(); });
+    outFov.textContent=state.tfov.toFixed(0)+"°"; syncSheet(); layout(); syncStartChip(); });
   inPfov.addEventListener("input", ()=>{ state.pfov=parseFloat(inPfov.value);
     outPfov.textContent=state.pfov.toFixed(0)+"°"; layout(); });
 
   document.querySelectorAll("#fovPresets .chip").forEach(c=>
     c.addEventListener("click", ()=>{ state.tfov=parseFloat(c.dataset.fov);
       syncSheet(); layout(); syncStartChip(); }));
+  inVfov.addEventListener("input", ()=>{ state.tvfov=parseFloat(inVfov.value);
+    syncSheet(); layout(); syncStartChip();
+    if(photoMode.classList.contains("open")) pDraw(); });
 
   $("btnCopyUrl").addEventListener("click", async ()=>{
     const q=new URLSearchParams();
